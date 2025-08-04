@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morello Srl - Montaggi Meccanici & Piping</title>
+    <!-- Foglio di stile modernizzato -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- In futuro: includere librerie JS o framework CSS, es. Tailwind -->
+    <style>
+        /* Stili base moderni */
+        body { margin:0; font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        header { background:#002244; padding: 1rem 2rem; }
+        nav ul { display:flex; list-style:none; margin:0; padding:0; }
+        nav a { color:#fff; text-decoration:none; margin-right:1.5rem; font-weight:500; }
+        #hero { background: url('hero-bg.jpg') center/cover no-repeat; color: #fff; text-align:center; padding:4rem 2rem; }
+        #hero h1 { font-size:2.5rem; margin-bottom:0.5rem; }
+        section { padding:3rem 2rem; }
+        h2 { border-bottom:2px solid #002244; display:inline-block; margin-bottom:1rem; }
+        .grid { display:grid; gap:2rem; }
+        /* Griglie specifiche */
+        #services .grid { grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); }
+        #clients .grid { grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); }
+        footer { background:#f4f4f4; text-align:center; padding:1rem; font-size:0.9rem; }
+    </style>
+</head>
+<body>
+    <!-- Header / Navbar -->
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.cgi">Home</a></li>
+                <li><a href="?section=services">Servizi</a></li>
+                <li><a href="?section=mission">Mission</a></li>
+                <li><a href="?section=clients">Clienti</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <h1>Benvenuti in Morello Srl</h1>
+        <p>Montaggi meccanici e piping per metallurgia, chimica, oil&amp;gas ed energia.</p>
+    </section>
+
+    <!-- Servizi -->
+    <section id="services">
+        <h2>I nostri servizi</h2>
+        <div class="grid">
+            <!-- Elenco dinamico generato da C++ CGI -->
+            <!-- Embed diretto del CGI: -->
+            <object type="text/html" data="cgi-bin/main.cgi" style="width:100%; min-height:300px; border:none;"></object>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Morello Srl. Tutti i diritti riservati.</p>
+    </footer>
+
+    <!--
+    ==========================================================
+    FILE C++ CGI: main.cpp
+    ==========================================================
+    #include <iostream>
+
+    int main() {
+        std::cout << "Content-type: text/html\n\n";
+        std::cout << "<h2>Principali Clienti</h2><ul>";
+        const char* clienti[] = {"ABB","AB Progetti","Acciai Speciali Terni","AES (Iride)","Air BP",/* ... */"Technip","CMI Groupe"};
+        for (auto& c : clienti) std::cout << "<li>" << c << "</li>";
+        std::cout << "</ul>";
+        return 0;
+    }
+
+    MANUAL COMPILE VIA CMD/POWERSHELL
+    ---------------------------------
+    1. Apri Command Prompt o PowerShell.
+    2. Naviga nella cartella del progetto:
+       cd C:\percorso\to\morello-site
+    3. Assicurati che `main.cpp` si trovi direttamente in quella directory (non /main.cpp).
+    4. Esegui:
+       g++ -std=c++17 main.cpp -o cgi-bin/main.cgi
+    5. Controlla che `cgi-bin\main.cgi` esista e abbia dimensioni > 0.
+    6. Se il comando non viene trovato, verifica il PATH di MinGW-w64.
+
+    CONFIGURAZIONE COMPILATORE IN VISUAL STUDIO CODE (Windows)
+    ==========================================================
+    0. Installa un compilatore C++ e aggiungilo al PATH:
+       - MinGW-w64 (POSIX/SEH): scarica release-posix-seh da SourceForge, estrai in C:/mingw-w64 e aggiungi C:/mingw-w64/mingw64/bin al PATH.
+    1. Installa l'estensione C/C++ di Microsoft in VS Code.
+    2. Apri la cartella `morello-site/` in VS Code.
+    3. Crea la cartella `.vscode/` se non esiste.
+    4. Crea/modifica `.vscode/tasks.json` con:
+       {
+         "version": "2.0.0",
+         "tasks": [{
+           "label": "Compila CGI",
+           "type": "shell",
+           "command": "g++",
+           "args": ["-std=c++17","${workspaceFolder}/main.cpp","-o","${workspaceFolder}/cgi-bin/main.cgi"],
+           "group": {"kind":"build","isDefault":true},
+           "problemMatcher":["$gcc"]
+         }]
+       }
+    5. Salva `tasks.json` e premi Ctrl+Shift+B per compilare.
+    6. Verifica in `cgi-bin/` la presenza di `main.cgi`.
+    7. Testa in browser: http://localhost/morello-site/cgi-bin/main.cgi
+    -->
+</body>
+</html>
